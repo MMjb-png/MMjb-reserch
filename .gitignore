@@ -1,1 +1,33 @@
 database.sqlite3
+
+# Tenhou / M-League research datasets
+/data/tenhou/
+/data/mleague/
+
+# Match logs
+/match_logs/
+/Mortal/match_logs/
+
+# Evaluation outputs
+/evaluation_800/
+/Mortal/evaluation_800/
+/Mortal/mortal/runs/
+/Mortal/runs/
+
+# Large model and dataset files
+*.pth
+*.pt
+*.ckpt
+*.jsonl.gz
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary and backup files
+*.bak
+*.before_*
+
+# Research datasets
+/data/json/tenhou/
+/data/csv/tenhou/

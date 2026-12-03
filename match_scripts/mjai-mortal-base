@@ -1,0 +1,3 @@
+#!/bin/bash
+export MORTAL_CFG="/mnt/c/Users/amazm.MSI/MMjb-reserch/Mortal/mortal/config_base_match.toml"
+exec mortal-wrapper "$1" /mnt/c/Users/amazm.MSI/MMjb-reserch/Mortal

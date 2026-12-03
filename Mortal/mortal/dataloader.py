@@ -34,6 +34,7 @@ class FileDatasetsIter(IterableDataset):
         self.num_epochs = num_epochs
         self.enable_augmentation = enable_augmentation
         self.augmented_first = augmented_first
+        self.low_score_threshold = config['dataset'].get('low_score_threshold')
         self.iterator = None
 
     def build_iter(self):
@@ -113,6 +114,11 @@ class FileDatasetsIter(IterableDataset):
                         steps_to_done[i] = steps_to_done[i + 1] + int(apply_gamma[i])
 
                 for i in range(game_size):
+                    if self.low_score_threshold is not None:
+                        score = grp_feature[at_kyoku[i], 3 + player_id] * 10000
+                        if score > self.low_score_threshold:
+                            continue
+
                     entry = [
                         obs[i],
                         actions[i],
